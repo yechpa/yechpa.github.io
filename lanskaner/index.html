@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lanskaner (Netwatch) — yechpa.com</title>
+<meta name="description" content="Lanskaner, aussi appelé Netwatch : un moniteur de réseau local qui répond à une question, où est la panne : mesh, routeur ou fournisseur.">
+<meta name="theme-color" content="#04060d">
+<link rel="stylesheet" href="../assets/modules.css">
+</head>
+<body class="lan">
+<div class="grid" aria-hidden="true"></div>
+<div class="scan" aria-hidden="true"></div>
+
+<div class="page">
+  <nav class="topbar" aria-label="Navigation">
+    <a href="../" data-i18n="back">← yechpa.com</a>
+    <div class="lang" role="group" aria-label="Langue / Language">
+      <button type="button" data-lang="fr" aria-pressed="true">FR</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </nav>
+
+  <header>
+    <div class="status"><i></i> <span data-i18n="status">En assemblage · 55 %</span></div>
+    <h1>Lanskaner<small data-i18n="kicker">Module 02 · Netwatch, moniteur de réseau local</small></h1>
+    <p class="pitch" data-i18n="pitch"><b>Où est la panne&nbsp;: mesh, routeur ou fournisseur&nbsp;?</b> Un agent sur chaque machine écoute le réseau, repère chaque appareil et dit, en clair, ce qui ne va pas.</p>
+    <div class="cta">
+      <a class="btn" href="https://netwatch.yechpa.com" target="_blank" rel="noopener" data-i18n="cta_dash">Tableau de bord (accès privé)</a>
+      <a class="btn ghost" href="#fonctions" data-i18n="cta_feat">Ce que ça fait</a>
+    </div>
+  </header>
+
+  <section aria-labelledby="h-map">
+    <h2 id="h-map" data-i18n="h_map">La carte du réseau</h2>
+    <div class="map-wrap">
+    <svg class="map" viewBox="0 0 900 430" role="img" aria-labelledby="map-t map-d">
+      <title id="map-t" data-i18n="map_t">Illustration d'une carte de réseau</title>
+      <desc id="map-d" data-i18n="map_d">Schéma fictif : Internet est relié par câble à un routeur, lui-même relié par câble à un nœud principal. Deux nœuds mesh sont reliés en Wi-Fi au nœud principal. Un ordinateur portable, une imprimante et un téléphone sont connectés aux nœuds ; un appareil hors ligne apparaît en rouge.</desc>
+
+      <!-- liens -->
+      <path class="cable" d="M740 75 L610 75"/>
+      <path class="cable" d="M530 75 L400 75"/>
+      <path class="wifi pulse" d="M360 105 L215 225"/>
+      <path class="wifi pulse slow" d="M420 105 L560 255"/>
+      <path class="wifi" d="M170 255 L95 330"/>
+      <path class="wifi" d="M230 255 L300 330"/>
+      <path class="wifi pulse" d="M600 285 L700 335"/>
+      <path class="dead" d="M540 290 L470 345"/>
+
+      <!-- Internet (nuage) -->
+      <g transform="translate(790 75)">
+        <path class="node ok" d="M-36 14 a16 16 0 0 1 4 -31 a22 22 0 0 1 42 -6 a18 18 0 0 1 22 20 a14 14 0 0 1 -6 17 z"/>
+        <text y="46">internet</text>
+      </g>
+      <!-- routeur -->
+      <g transform="translate(570 75)">
+        <rect class="node ok" x="-40" y="-20" width="80" height="40" rx="4"/>
+        <circle cx="-22" cy="0" r="3" fill="#b6ff3b"/><circle cx="-10" cy="0" r="3" fill="#b6ff3b"/><circle cx="2" cy="0" r="3" fill="#b6ff3b"/>
+        <text y="42">router</text>
+      </g>
+      <!-- nœud principal -->
+      <g transform="translate(380 75)">
+        <circle class="node ok" r="28"/>
+        <path d="M-12 -4 a17 17 0 0 1 24 0 M-7 2 a10 10 0 0 1 14 0" fill="none" stroke="#b6ff3b" stroke-width="2"/>
+        <circle r="2.5" cy="9" fill="#b6ff3b"/>
+        <text y="48">node-a</text>
+      </g>
+      <!-- nœuds mesh -->
+      <g transform="translate(200 240)">
+        <circle class="node ok" r="24"/>
+        <path d="M-10 -3 a14 14 0 0 1 20 0 M-6 2 a8 8 0 0 1 12 0" fill="none" stroke="#b6ff3b" stroke-width="2"/>
+        <text y="44">node-b</text>
+      </g>
+      <g transform="translate(575 270)">
+        <circle class="node warn" r="24"/>
+        <path d="M-10 -3 a14 14 0 0 1 20 0 M-6 2 a8 8 0 0 1 12 0" fill="none" stroke="#ffb62b" stroke-width="2"/>
+        <text y="44">node-c</text>
+      </g>
+      <!-- appareils -->
+      <g transform="translate(80 345)">
+        <rect class="node ok" x="-22" y="-14" width="44" height="28" rx="3"/>
+        <text y="34">laptop</text>
+      </g>
+      <g transform="translate(312 345)">
+        <rect class="node ok" x="-20" y="-14" width="40" height="28" rx="3"/>
+        <text y="34">printer</text>
+      </g>
+      <g transform="translate(715 345)">
+        <rect class="node ok" x="-12" y="-20" width="24" height="40" rx="5"/>
+        <text y="38">phone</text>
+      </g>
+      <g transform="translate(450 360)">
+        <rect class="node down" x="-24" y="-14" width="48" height="28" rx="3"/>
+        <path d="M-8 -6 L8 6 M8 -6 L-8 6" stroke="#ff4d5e" stroke-width="2"/>
+        <text y="34">tv-room</text>
+      </g>
+    </svg>
+    </div>
+    <p class="legend">
+      <span><i style="background:var(--lime)"></i><span data-i18n="l_ok">en ligne</span></span>
+      <span><i style="background:var(--amber)"></i><span data-i18n="l_warn">dégradé (latence, pertes, débit)</span></span>
+      <span><i style="background:var(--red)"></i><span data-i18n="l_down">hors ligne</span></span>
+      <span data-i18n="l_lines">trait plein : câble · pointillés : Wi-Fi</span>
+    </p>
+    <p class="legend" style="margin-top:6px" data-i18n="fiction">Illustration : noms et liens fictifs, sans lien avec un vrai réseau.</p>
+  </section>
+
+  <section id="fonctions" aria-labelledby="h-features">
+    <h2 id="h-features" data-i18n="h_features">Ce que ça fait</h2>
+    <ul class="cards">
+      <li><h3 data-i18n="f1h">Un agent par machine</h3><p data-i18n="f1p">À installer sur Windows, Linux ou macOS. Il s'enregistre auprès du serveur, découvre son réseau local (interfaces, passerelle, voisins ARP), envoie des ping à ses cibles et aux autres agents, puis remonte le tout.</p></li>
+      <li><h3 data-i18n="f2h">Carte du réseau</h3><p data-i18n="f2p">Liens par câble, par Wi-Fi et vers le cloud, pour voir d'un coup d'œil où se situe le maillon faible.</p></li>
+      <li><h3 data-i18n="f3h">Appareils sans agent</h3><p data-i18n="f3p">Un balayage ping remplit la table ARP, puis chaque voisin est nommé par mDNS ou NetBIOS, avec le fabricant d'après son adresse matérielle.</p></li>
+      <li><h3 data-i18n="f4h">Une jauge et une phrase</h3><p data-i18n="f4p">Un indicateur de qualité global et un résumé en langage clair : agents en ligne, Internet en panne, réseau local en panne.</p></li>
+      <li><h3 data-i18n="f5h">Débit et Wi-Fi</h3><p data-i18n="f5p">Mesures de débit planifiées et suivi de la qualité du Wi-Fi.</p></li>
+      <li><h3 data-i18n="f6h">Robuste</h3><p data-i18n="f6p">Mise à jour automatique des agents et file d'attente locale : les rapports partent quand le serveur revient.</p></li>
+      <li><h3 data-i18n="f7h">Petit widget</h3><p data-i18n="f7p">Une fenêtre toujours visible qui affiche le temps passé sur l'ordinateur aujourd'hui.</p></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="h-built">
+    <h2 id="h-built" data-i18n="h_built">Comment c'est construit</h2>
+    <ul class="stack">
+      <li data-i18n="s1"><b>Agent</b> : Python, bibliothèque standard d'abord (sockets UDP ordinaires, ni ICMP brut ni droits administrateur), httpx pour parler au serveur.</li>
+      <li data-i18n="s2"><b>Concurrence</b> : asyncio pour les balayages et les sondes.</li>
+      <li data-i18n="s3"><b>Portabilité</b> : Windows, macOS et Linux avec le même code.</li>
+      <li data-i18n="s4"><b>Tableau de bord</b> : application web servie par le serveur Netwatch.</li>
+    </ul>
+    <p class="note" style="margin-top:20px" data-i18n="access"><strong>Accès privé.</strong> Le tableau de bord est protégé par une connexion Google et ne montre que mon propre réseau : il n'y a donc pas de démo publique, et aucune capture d'écran ici.</p>
+  </section>
+
+  <footer>
+    <span>© <span id="year"></span> yechpa</span>
+    <a href="../" data-i18n="back2">← Retour à yechpa.com</a>
+  </footer>
+</div>
+
+<script type="application/json" id="i18n-en">
+{
+  "_title": "Lanskaner (Netwatch) — yechpa.com",
+  "_desc": "Lanskaner, also called Netwatch: a local network monitor that answers one question, where is the outage: mesh, router or ISP.",
+  "back": "← yechpa.com",
+  "back2": "← Back to yechpa.com",
+  "status": "Under assembly · 55%",
+  "kicker": "Module 02 · Netwatch, local network monitor",
+  "pitch": "<b>Where is the outage: mesh, router or ISP?</b> An agent on each machine listens to the network, spots every device and says, in plain words, what is wrong.",
+  "cta_dash": "Dashboard (private access)",
+  "cta_feat": "What it does",
+  "h_map": "The network map",
+  "map_t": "Illustration of a network map",
+  "map_d": "Fictional diagram: the Internet is linked by cable to a router, itself linked by cable to a main node. Two mesh nodes are linked to the main node over Wi-Fi. A laptop, a printer and a phone connect to the nodes; one offline device is shown in red.",
+  "l_ok": "online",
+  "l_warn": "degraded (latency, loss, throughput)",
+  "l_down": "offline",
+  "l_lines": "solid line: cable · dashed: Wi-Fi",
+  "fiction": "Illustration: made-up names and links, unrelated to any real network.",
+  "h_features": "What it does",
+  "f1h": "One agent per machine", "f1p": "Installed on Windows, Linux or macOS. It registers with the server, discovers its local network (interfaces, gateway, ARP neighbours), pings its targets and the other agents, then reports back.",
+  "f2h": "Network map", "f2p": "Cable, Wi-Fi and cloud links, to see at a glance where the weak link is.",
+  "f3h": "Devices without an agent", "f3p": "A ping sweep fills the ARP table, then each neighbour is named through mDNS or NetBIOS, with the vendor looked up from its hardware address.",
+  "f4h": "A gauge and a sentence", "f4p": "An overall quality gauge and a plain-language summary: agents online, Internet down, local network down.",
+  "f5h": "Speed and Wi-Fi", "f5p": "Scheduled speed tests and Wi-Fi quality tracking.",
+  "f6h": "Resilient", "f6p": "Automatic agent updates and a local spool: reports are delivered once the server is back.",
+  "f7h": "Small widget", "f7p": "An always-visible window showing today's time on the computer.",
+  "h_built": "How it is built",
+  "s1": "<b>Agent</b>: Python, standard library first (plain UDP sockets, no raw ICMP and no administrator rights), httpx to talk to the server.",
+  "s2": "<b>Concurrency</b>: asyncio for sweeps and probes.",
+  "s3": "<b>Portability</b>: Windows, macOS and Linux from the same code.",
+  "s4": "<b>Dashboard</b>: web application served by the Netwatch server.",
+  "access": "<strong>Private access.</strong> The dashboard is behind a Google sign-in and only shows my own network: there is no public demo, and no screenshot here."
+}
+</script>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+<script src="../assets/lang.js"></script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slax — yechpa.com</title>
+<meta name="description" content="Slax : une messagerie d'équipe façon Slack, conçue, déployée et exploitée de bout en bout (Laravel, TypeScript, k3s). Projet vitrine.">
+<meta name="theme-color" content="#04060d">
+<link rel="stylesheet" href="../assets/modules.css">
+</head>
+<body class="slax">
+<div class="grid" aria-hidden="true"></div>
+<div class="scan" aria-hidden="true"></div>
+
+<div class="page">
+  <nav class="topbar" aria-label="Navigation">
+    <a href="../" data-i18n="back">← yechpa.com</a>
+    <div class="lang" role="group" aria-label="Langue / Language">
+      <button type="button" data-lang="fr" aria-pressed="true">FR</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </nav>
+
+  <header>
+    <div class="status"><i></i> <span data-i18n="status">En assemblage · 35 %</span></div>
+    <h1>Slax<small data-i18n="kicker">Module 01 · Messagerie d'équipe</small></h1>
+    <p class="pitch" data-i18n="pitch">Une messagerie d'équipe façon Slack, construite pour montrer <b>une application conçue, déployée et exploitée de bout en bout</b>&nbsp;: canaux, fils, réactions, fichiers, messages directs et présence, en français, anglais et hébreu (de droite à gauche), avec deux thèmes.</p>
+    <div class="cta">
+      <a class="btn" href="https://github.com/yechpa/slax" target="_blank" rel="noopener" data-i18n="cta_repo">Voir le code sur GitHub</a>
+      <a class="btn ghost" href="#construit" data-i18n="cta_built">Comment c'est construit</a>
+    </div>
+  </header>
+
+  <section aria-labelledby="h-status">
+    <h2 id="h-status" data-i18n="h_status">Où en est-on</h2>
+    <p class="note" data-i18n="status_note"><strong>Pas encore en ligne.</strong> Slax est prévu comme démo publique à l'adresse <code>slax.yechpa.com</code>, remise à zéro chaque nuit, sur une seule petite instance AWS Graviton. Tant que la liste de recette n'a pas passé en production, cette adresse est la cible, pas une promesse.</p>
+  </section>
+
+  <section aria-labelledby="h-shots">
+    <h2 id="h-shots" data-i18n="h_shots">Deux thèmes, un clic d'écart</h2>
+    <div class="shots">
+      <figure>
+        <img src="img/thread-console-en.png" width="1280" height="800" loading="lazy"
+             alt="Slax, thème Console (sombre), en anglais : un canal et un fil avec des messages en hébreu et en anglais"
+             data-i18n-alt="alt1">
+        <figcaption data-i18n="cap1">Console : sombre, vert phosphore.</figcaption>
+      </figure>
+      <figure>
+        <img src="img/shell-listing-he.png" width="1280" height="800" loading="lazy"
+             alt="Slax, thème Listing (clair), en hébreu, de droite à gauche"
+             data-i18n-alt="alt2">
+        <figcaption data-i18n="cap2">Listing : clair, papier à listing continu, ici en hébreu.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-features">
+    <h2 id="h-features" data-i18n="h_features">Ce que ça fait</h2>
+    <ul class="cards">
+      <li><h3 data-i18n="f1h">Canaux et fils</h3><p data-i18n="f1p">Canaux publics et privés, messages en temps réel, fils de discussion, mentions, réactions emoji.</p></li>
+      <li><h3 data-i18n="f2h">Messages directs</h3><p data-i18n="f2p">En tête à tête ou en groupe jusqu'à 8 personnes.</p></li>
+      <li><h3 data-i18n="f3h">Fichiers</h3><p data-i18n="f3p">Glisser-déposer (10 Mo par fichier), aperçus d'images et de PDF, contrôlés par un scanner séparé avant tout stockage.</p></li>
+      <li><h3 data-i18n="f4h">Présence</h3><p data-i18n="f4p">En ligne, absent, hors ligne, et indicateur «&nbsp;est en train d'écrire&nbsp;».</p></li>
+      <li><h3 data-i18n="f5h">Listes de tâches</h3><p data-i18n="f5p">Plusieurs listes nommées par personne, tâches publiques ou privées, assignation à un collègue.</p></li>
+      <li><h3 data-i18n="f6h">Trois langues</h3><p data-i18n="f6p">Français, anglais, hébreu. Le droite-à-gauche repose sur les propriétés logiques du CSS et l'isolation bidi de chaque message.</p></li>
+      <li><h3 data-i18n="f7h">Connexion</h3><p data-i18n="f7p">Uniquement avec Google (aucun mot de passe), derrière Cloudflare Turnstile.</p></li>
+      <li><h3 data-i18n="f8h">Administration</h3><p data-i18n="f8p">État des services, journal d'audit, bannir, supprimer, verrouiller ; alertes vers un bot Telegram.</p></li>
+      <li><h3 data-i18n="f9h">Application installable</h3><p data-i18n="f9p">PWA sur Android, iPhone et ordinateur ; notifications Web Push avec l'expéditeur et le canal, jamais le texte.</p></li>
+    </ul>
+  </section>
+
+  <section id="construit" aria-labelledby="h-built">
+    <h2 id="h-built" data-i18n="h_built">Comment c'est construit</h2>
+    <ul class="stack">
+      <li data-i18n="s1"><b>Serveur</b> : Laravel 12 (API, WebSockets Reverb, files d'attente) sur PostgreSQL 16 et Redis 7.</li>
+      <li data-i18n="s2"><b>Client</b> : application monopage Preact et TypeScript, en CSS moderne sans framework.</li>
+      <li data-i18n="s3"><b>Fichiers</b> : scanner d'envoi en Python, stockage S3.</li>
+      <li data-i18n="s4"><b>Déploiement</b> : tout est conteneurisé ; développement et production font tourner les mêmes images sur un k3s mono-nœud, avec un seul chart Helm, publiées par GitHub Actions via NetBird. Développement à chaque fusion, production sur étiquette de version après validation manuelle.</li>
+      <li data-i18n="s5"><b>Production</b> : prévue sur une seule instance EC2 t4g.small derrière Caddy, environ 21&nbsp;$ par mois.</li>
+      <li data-i18n="s6"><b>Qualité</b> : Pest, Vitest, pytest, tests de bout en bout Playwright (dont deux profils de téléphone émulés) et un test de charge de 50 clients WebSocket à 10 messages par seconde.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <span>© <span id="year"></span> yechpa · MIT</span>
+    <a href="../" data-i18n="back2">← Retour à yechpa.com</a>
+  </footer>
+</div>
+
+<script type="application/json" id="i18n-en">
+{
+  "_title": "Slax — yechpa.com",
+  "_desc": "Slax: a Slack-like team chat, designed, deployed and operated end to end (Laravel, TypeScript, k3s). Showcase project.",
+  "back": "← yechpa.com",
+  "back2": "← Back to yechpa.com",
+  "status": "Under assembly · 35%",
+  "kicker": "Module 01 · Team chat",
+  "pitch": "A Slack-like team chat built to show <b>one application designed, deployed and operated end to end</b>: channels, threads, reactions, files, direct messages and presence, in French, English and Hebrew (right to left), with two themes.",
+  "cta_repo": "View the code on GitHub",
+  "cta_built": "How it is built",
+  "h_status": "Where it stands",
+  "status_note": "<strong>Not live yet.</strong> Slax is meant to run as a public demo at <code>slax.yechpa.com</code>, reset every night, on one small AWS Graviton instance. Until the acceptance checklist has passed on production, that address is the target, not a promise.",
+  "h_shots": "Two themes, one click apart",
+  "alt1": "Slax in the Console theme (dark), English: a channel and a thread with Hebrew and English messages",
+  "cap1": "Console: dark, phosphor green.",
+  "alt2": "Slax in the Listing theme (light), Hebrew, right to left",
+  "cap2": "Listing: light, continuous-form paper, here in Hebrew.",
+  "h_features": "What it does",
+  "f1h": "Channels and threads", "f1p": "Public and private channels, real-time messages, threads, mentions, emoji reactions.",
+  "f2h": "Direct messages", "f2p": "One to one, or in groups of up to 8.",
+  "f3h": "Files", "f3p": "Drag and drop (10 MB each), image and PDF previews, checked by a separate scanner before anything is stored.",
+  "f4h": "Presence", "f4p": "Online, away, offline, and an \"is typing\" indicator.",
+  "f5h": "Task lists", "f5p": "Several named lists per person, tasks public or private, assignment to a colleague.",
+  "f6h": "Three languages", "f6p": "French, English, Hebrew. Right to left is done with CSS logical properties and per-message bidi isolation.",
+  "f7h": "Sign-in", "f7p": "Google only (no password anywhere), behind Cloudflare Turnstile.",
+  "f8h": "Administration", "f8p": "Service status, audit log, ban, delete, lock; alerts to a Telegram bot.",
+  "f9h": "Installable app", "f9p": "PWA on Android, iPhone and desktop; Web Push notifications with the sender and channel, never the text.",
+  "h_built": "How it is built",
+  "s1": "<b>Server</b>: Laravel 12 (API, Reverb WebSockets, queues) on PostgreSQL 16 and Redis 7.",
+  "s2": "<b>Client</b>: Preact and TypeScript single-page app, plain modern CSS, no framework.",
+  "s3": "<b>Files</b>: Python upload scanner, S3 storage.",
+  "s4": "<b>Deployment</b>: everything is containerised; development and production run the same images on single-node k3s through one Helm chart, released by GitHub Actions over NetBird. Development on every merge, production on a version tag after manual approval.",
+  "s5": "<b>Production</b>: designed for one EC2 t4g.small instance behind Caddy, about $21 a month.",
+  "s6": "<b>Quality</b>: Pest, Vitest, pytest, Playwright end-to-end tests (including two emulated phone profiles) and a load test of 50 WebSocket clients at 10 messages per second."
+}
+</script>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+<script src="../assets/lang.js"></script>
+</body>
+</html>
