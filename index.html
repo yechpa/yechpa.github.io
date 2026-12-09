@@ -114,6 +114,11 @@
   .tile.slax { --accent: var(--cyan); }
   .tile.lan  { --accent: var(--magenta); }
   .tile.secret { --accent: var(--lime); }
+  .tile.actu { --accent: #ff4d5e; grid-column: 1 / -1; }
+  .tile.actu .live { color: var(--accent); font-weight: 700; letter-spacing: .12em; }
+  .tile.actu .live::before { content: "●"; margin-right: .5em; animation: blink 1.4s steps(2, start) infinite; }
+  @keyframes blink { to { visibility: hidden; } }
+  @media (prefers-reduced-motion: reduce) { .tile.actu .live::before { animation: none; } }
 
   .idx { font-size: .72rem; letter-spacing: .2em; color: var(--accent); }
   .tile h2 { font-size: 1.9rem; letter-spacing: .04em; text-transform: uppercase; color: var(--fg); }
@@ -154,6 +159,12 @@
   </header>
 
   <section class="tiles" aria-label="Projets">
+    <a class="tile actu" href="https://actu.yechpa.com/">
+      <span class="idx live">EN DIRECT</span>
+      <h2>Actu</h2>
+      <p>Israël et Samarie en continu : infos traduites en français, anglais et hébreu, points du jour et alertes du Pikud HaOref. Sources citées.</p>
+    </a>
+
     <a class="tile slax" href="slax/">
       <span class="idx">MODULE 01</span>
       <svg class="icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M8 12h32v20H26l-8 8v-8H8z"/><path d="M16 20h16M16 26h9"/></svg>
