@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>yechpa.com — en construction</title>
-<meta name="description" content="yechpa.com : laboratoire en construction. Slax, Lanskaner et un projet surprise.">
+<meta name="description" content="yechpa.com : laboratoire en construction. Slax, Lanskaner, un projet surprise et Réaction en chaîne, un jeu rétro jouable en ligne.">
 <meta name="theme-color" content="#04060d">
 <style>
   :root {
@@ -116,6 +116,13 @@
   .tile.secret { --accent: var(--lime); }
   .tile.actu { --accent: #ff4d5e; grid-column: 1 / -1; }
   .tile.actu .live { color: var(--accent); font-weight: 700; letter-spacing: .12em; }
+  .tile.jeu { --accent: #ffb62b; grid-column: 1 / -1; min-height: 0; flex-direction: row; align-items: center; gap: 28px; }
+  .tile.jeu .txt { flex: 1; display: flex; flex-direction: column; gap: 10px; }
+  .tile.jeu .boom { width: 96px; height: 96px; flex: none; color: var(--accent); filter: drop-shadow(0 0 10px var(--accent)); }
+  .tile.jeu .boom .spark { transform-origin: 42px 7px; animation: spark .5s ease-in-out infinite alternate; }
+  @keyframes spark { to { transform: scale(1.5); opacity: .55; } }
+  .tile.jeu .play { align-self: flex-start; font-size: .78rem; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); border: 1px solid var(--accent); padding: 6px 12px; }
+  @media (max-width: 560px) { .tile.jeu { flex-direction: column; align-items: flex-start; gap: 16px; } .tile.jeu .boom { width: 64px; height: 64px; } }
   .tile.actu .live::before { content: "●"; margin-right: .5em; animation: blink 1.4s steps(2, start) infinite; }
   @keyframes blink { to { visibility: hidden; } }
   @media (prefers-reduced-motion: reduce) { .tile.actu .live::before { animation: none; } }
@@ -154,7 +161,7 @@
     <h1 data-t="yechpa.com" style="margin-top:28px"><span>yechpa</span>.com</h1>
     <p class="sub">
       Laboratoire personnel en cours d'assemblage. Trois modules en orbite&nbsp;:
-      <b>deux déjà nommés</b>, un encore classifié.<span class="cursor" aria-hidden="true"></span>
+      <b>deux déjà nommés</b>, un encore classifié. Et un jeu pour souffler.<span class="cursor" aria-hidden="true"></span>
     </p>
   </header>
 
@@ -187,6 +194,15 @@
       <h2 class="redact" id="secret-title" aria-label="Surprise">???</h2>
       <p id="secret-text">Signal détecté. Contenu chiffré. Reviens bientôt pour le déchiffrement.</p>
       <div class="meter"><span>Assemblage · 10%</span><div class="bar"><i style="--p:10%"></i></div></div>
+    </a>
+    <a class="tile jeu" href="reaction/">
+      <svg class="boom" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="21" cy="29" r="14"/><rect x="28" y="13" width="7" height="6" rx="1" transform="rotate(45 31.5 16)"/><path d="M34 13q2-6 6-6"/><path d="M14 25a8 8 0 016-6"/><g class="spark"><path d="M42 1v3M42 10v3M36 7h3M45 7h3"/></g></svg>
+      <div class="txt">
+        <span class="idx">JEU · RÉTRO EPOC</span>
+        <h2>Réaction en chaîne</h2>
+        <p>Le jeu de bombes de mon vieux Psion Revo, refait pour le navigateur. Chaque case pleine explose vers ses quatre voisines. Contre l'ordi ou entre amis, avec les bips.</p>
+        <span class="play">▶ Jouer</span>
+      </div>
     </a>
   </section>
 
