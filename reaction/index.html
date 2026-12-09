@@ -27,6 +27,12 @@ h1{font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacing:-.02em;margin:
 .topbar{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:0 0 26px;font:.8rem/1.4 ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase}
 .topbar a{color:var(--soft);text-decoration:none}
 .topbar a:hover,.topbar a:focus-visible{color:var(--acc)}
+.tr{display:inline-flex;align-items:center;gap:14px;flex-wrap:wrap}
+.lang{display:inline-flex;border:1px solid rgba(255,182,43,.45);border-radius:2px;overflow:hidden}
+.lang button{font:inherit;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;background:transparent;color:var(--soft);border:0;padding:6px 12px;min-height:32px}
+.lang button[aria-pressed=true]{background:rgba(255,182,43,.22);color:var(--ink)}
+.lang button:hover{color:var(--ink)}
+.lang button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .foot{margin-top:36px;display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;color:var(--soft);font:.75rem/1.4 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase}
 .foot a{color:var(--soft)}
 .lid{position:relative;background:linear-gradient(170deg,#55595f,#33363b 40%,#26282c);border-radius:26px 26px 8px 8px;padding:12px 18px 18px;box-shadow:inset 0 2px 0 #ffffff30,inset 0 -3px 0 #00000040}
@@ -119,12 +125,12 @@ li:last-child{margin:0}
   <symbol id="spark" viewBox="0 0 24 24"><circle cx="20.6" cy="3.3" r="2.6" fill="#ff8a1a"/><circle cx="20.6" cy="3.3" r="1.6" fill="#ffd23a"/><circle cx="20.6" cy="3.3" r=".8" fill="#fff8d0"/></symbol>
 </svg>
 <div class="wrap">
-  <nav class="topbar" aria-label="Navigation"><a href="../">← yechpa.com</a><span>Jeu · rétro EPOC</span></nav>
-  <h1>Réaction en chaîne</h1>
-  <p class="lead">Pose tes bombes chacun ton tour, contre l'ordi ou entre amis. Une case pleine explose vers ses quatre voisines et les prend à sa couleur. Celui qui n'a plus aucune bombe a perdu. Refait d'après le Chain Reaction de mon vieux Psion Revo.</p>
+  <nav class="topbar" aria-label="Navigation"><a href="../" data-i18n="back">← yechpa.com</a><span class="tr"><span data-i18n="kicker">Jeu · rétro EPOC</span><span class="lang" role="group" aria-label="Langue / Language"><button type="button" data-lang="fr" aria-pressed="true">FR</button><button type="button" data-lang="en" aria-pressed="false">EN</button></span></span></nav>
+  <h1 data-i18n="h1">Réaction en chaîne</h1>
+  <p class="lead" data-i18n="lead">Pose tes bombes chacun ton tour, contre l'ordi ou entre amis. Une case pleine explose vers ses quatre voisines et les prend à sa couleur. Celui qui n'a plus aucune bombe a perdu. Refait d'après le Chain Reaction de mon vieux Psion Revo.</p>
   <div class="pda">
     <div class="lid">
-      <div class="top"><span>Réaction en chaîne</span><span class="sp"></span><span class="grille" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="led" aria-hidden="true"></span></div>
+      <div class="top"><span data-i18n="dev">Réaction en chaîne</span><span class="sp"></span><span class="grille" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="led" aria-hidden="true"></span></div>
       <div class="bezel">
         <div class="lcd">
           <div class="board" id="board" role="grid" aria-label="Plateau"></div>
@@ -132,9 +138,9 @@ li:last-child{margin:0}
             <div class="who" aria-live="polite"><span class="dot"></span><span id="who"></span></div>
             <div class="sc" id="sc"></div>
             <div id="mv"></div>
-            <div class="tbtns"><button class="tbtn" id="new" type="button">Nouveau</button><button class="tbtn" id="undo" type="button">Annuler</button><button class="tbtn" id="snd" type="button" aria-pressed="true">Son : oui</button></div>
+            <div class="tbtns"><button class="tbtn" id="new" type="button" data-i18n="new">Nouveau</button><button class="tbtn" id="undo" type="button" data-i18n="undo">Annuler</button><button class="tbtn" id="snd" type="button" aria-pressed="true">Son : oui</button></div>
           </div>
-          <div class="win" id="win" hidden><span id="wint"></span><small id="wins"></small><button class="lcdbtn" id="again" type="button">Rejouer</button></div>
+          <div class="win" id="win" hidden><span id="wint"></span><small id="wins"></small><button class="lcdbtn" id="again" type="button" data-i18n="again">Rejouer</button></div>
         </div>
       </div>
     </div>
@@ -144,38 +150,38 @@ li:last-child{margin:0}
         <div class="row num"><span class="k">1</span><span class="k">2</span><span class="k">3</span><span class="k">4</span><span class="k">5</span><span class="k">6</span><span class="k">7</span><span class="k">8</span><span class="k">9</span><span class="k">0</span></div>
         <div class="row"><span class="k">A</span><span class="k">Z</span><span class="k">E</span><span class="k">R</span><span class="k">T</span><span class="k">Y</span><span class="k">U</span><span class="k">I</span><span class="k">O</span><span class="k">P</span></div>
         <div class="row"><span class="k">Q</span><span class="k">S</span><span class="k">D</span><span class="k">F</span><span class="k">G</span><span class="k">H</span><span class="k">J</span><span class="k">K</span><span class="k">L</span><span class="k">M</span></div>
-        <div class="row"><span class="k w2">Maj</span><span class="k">W</span><span class="k">X</span><span class="k">C</span><span class="k">V</span><span class="k">B</span><span class="k">N</span><span class="k">,</span><span class="k w2">Entrée</span></div>
+        <div class="row"><span class="k w2" data-i18n="k_shift">Maj</span><span class="k">W</span><span class="k">X</span><span class="k">C</span><span class="k">V</span><span class="k">B</span><span class="k">N</span><span class="k">,</span><span class="k w2" data-i18n="k_enter">Entrée</span></div>
         <div class="row"><span class="k fn">Esc</span><span class="k fn">Ctrl</span><span class="k fn">Fn</span><span class="k w5"></span><span class="k fn">Menu</span><span class="k">←</span><span class="k">→</span></div>
       </div>
       <div class="front"><span class="grille"><i></i><i></i><i></i><i></i><i></i><i></i></span><span>bip bip</span></div>
     </div>
   </div>
-  <p class="demo" id="demo">Partie d'exemple déjà commencée. Continue-la ou appuie sur « Nouveau ».</p>
+  <p class="demo" id="demo" data-i18n="demo">Partie d'exemple déjà commencée. Continue-la ou appuie sur « Nouveau ».</p>
   <div class="side">
     <section class="box">
-      <h2>Réglages</h2>
-      <div class="lab">Adversaires</div>
-      <div class="seg" data-k="ai"><button type="button" data-v="1">Ordi facile</button><button type="button" data-v="2">Ordi moyen</button><button type="button" data-v="3">Ordi costaud</button><button type="button" data-v="h">Humains</button></div>
-      <div class="lab">Joueurs</div>
+      <h2 data-i18n="h_set">Réglages</h2>
+      <div class="lab" data-i18n="l_ai">Adversaires</div>
+      <div class="seg" data-k="ai"><button type="button" data-v="1" data-i18n="b_ai1">Ordi facile</button><button type="button" data-v="2" data-i18n="b_ai2">Ordi moyen</button><button type="button" data-v="3" data-i18n="b_ai3">Ordi costaud</button><button type="button" data-v="h" data-i18n="b_aih">Humains</button></div>
+      <div class="lab" data-i18n="l_np">Joueurs</div>
       <div class="seg" data-k="np"><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button></div>
-      <div class="lab">Plateau</div>
-      <div class="seg" data-k="size"><button type="button" data-v="s">Petit 7×5</button><button type="button" data-v="m">Moyen 9×6</button><button type="button" data-v="l">Grand 11×7</button></div>
-      <div class="lab">Limite avant explosion</div>
-      <div class="seg" data-k="rule"><button type="button" data-v="v">Selon les voisins</button><button type="button" data-v="4">Toujours 4</button></div>
-      <p class="hint">Contre l'ordi, tu es le joueur 1 et tous les autres sont des ordis. Les réglages servent à la prochaine partie : appuie sur « Nouveau ».</p>
+      <div class="lab" data-i18n="l_size">Plateau</div>
+      <div class="seg" data-k="size"><button type="button" data-v="s" data-i18n="b_s">Petit 7×5</button><button type="button" data-v="m" data-i18n="b_m">Moyen 9×6</button><button type="button" data-v="l" data-i18n="b_l">Grand 11×7</button></div>
+      <div class="lab" data-i18n="l_rule">Limite avant explosion</div>
+      <div class="seg" data-k="rule"><button type="button" data-v="v" data-i18n="b_v">Selon les voisins</button><button type="button" data-v="4" data-i18n="b_4">Toujours 4</button></div>
+      <p class="hint" data-i18n="hint1">Contre l'ordi, tu es le joueur 1 et tous les autres sont des ordis. Les réglages servent à la prochaine partie : appuie sur « Nouveau ».</p>
     </section>
     <section class="box">
-      <h2>Règles</h2>
+      <h2 data-i18n="h_rules">Règles</h2>
       <ol>
-        <li>À ton tour, pose une bombe dans une case vide ou dans une case à toi.</li>
-        <li>Chaque case a une limite : 2 dans un coin, 3 sur un bord, 4 au milieu. Avec « Toujours 4 », c'est 4 partout et les bombes qui sortent du plateau sont perdues.</li>
-        <li>À la limite, la case explose : une bombe part vers chaque voisine (haut, bas, gauche, droite), et la voisine passe à ta couleur avec tout ce qu'elle contient.</li>
-        <li>Les explosions s'enchaînent. Quand tout le monde a joué au moins une fois, celui qui n'a plus de bombe est éliminé : c'est comme ça qu'on perd. Le dernier en jeu gagne.</li>
+        <li data-i18n="r1">À ton tour, pose une bombe dans une case vide ou dans une case à toi.</li>
+        <li data-i18n="r2">Chaque case a une limite : 2 dans un coin, 3 sur un bord, 4 au milieu. Avec « Toujours 4 », c'est 4 partout et les bombes qui sortent du plateau sont perdues.</li>
+        <li data-i18n="r3">À la limite, la case explose : une bombe part vers chaque voisine (haut, bas, gauche, droite), et la voisine passe à ta couleur avec tout ce qu'elle contient.</li>
+        <li data-i18n="r4">Les explosions s'enchaînent. Quand tout le monde a joué au moins une fois, celui qui n'a plus de bombe est éliminé : c'est comme ça qu'on perd. Le dernier en jeu gagne.</li>
       </ol>
-      <p class="hint">Une mèche allumée qui tremble : la case n'attend plus qu'une bombe pour exploser. Le bouton « Son » coupe ou remet les bips.</p>
+      <p class="hint" data-i18n="hint2">Une mèche allumée qui tremble : la case n'attend plus qu'une bombe pour exploser. Le bouton « Son » coupe ou remet les bips.</p>
     </section>
   </div>
-  <footer class="foot"><a href="../">← Retour à yechpa.com</a><span>Fonctionne hors ligne, rien n'est envoyé</span></footer>
+  <footer class="foot"><a href="../" data-i18n="back2">← Retour à yechpa.com</a><span data-i18n="offline">Fonctionne hors ligne, rien n'est envoyé</span></footer>
 </div>
 <script>
 {
@@ -250,7 +256,8 @@ function think(){
   return pick;
 }
 function maybeAI(){clearTimeout(T);if(!busy&&S.winner<0&&isAI(S.turn))T=setTimeout(()=>play(think(),true),reduce.matches?150:600)}
-function nm(p){return aiOn()?(p===0?'Toi':S.np>2?`Ordi ${p}`:'Ordi'):`J${p+1}`}
+const EN=()=>document.documentElement.lang==='en';
+function nm(p){return aiOn()?(p===0?(EN()?'You':'Toi'):S.np>2?(EN()?`CPU ${p}`:`Ordi ${p}`):(EN()?'CPU':'Ordi')):(EN()?`P${p+1}`:`J${p+1}`)}
 function seed(){
   S=fresh();S.demo=true;let s=20250;const rnd=()=>(s=s*16807%2147483647)/2147483647;
   for(let m=0;m<26;m++){
@@ -298,19 +305,20 @@ function render(hl=[],boom=false){
     const key=c.o+':'+c.n+':'+hot;
     if(el.dataset.k!==key||set.has(i)){el.innerHTML=bombs(c.n,hot);el.dataset.k=key}
     const x=i%S.cols+1,y=Math.floor(i/S.cols)+1;
-    el.setAttribute('aria-label',`Ligne ${y}, colonne ${x} : `+(c.n?`${c.n} bombe${c.n>1?'s':''} du joueur ${c.o+1}, limite ${k}`:`vide, limite ${k}`));
+    el.setAttribute('aria-label',EN()?`Row ${y}, column ${x}: `+(c.n?`${c.n} bomb${c.n>1?'s':''} of player ${c.o+1}, limit ${k}`:`empty, limit ${k}`):`Ligne ${y}, colonne ${x} : `+(c.n?`${c.n} bombe${c.n>1?'s':''} du joueur ${c.o+1}, limite ${k}`:`vide, limite ${k}`));
   });
-  $('who').textContent=S.winner>=0?wt(S.winner):isAI(S.turn)?`${nm(S.turn)} réfléchit…`:aiOn()?'À toi de jouer':`À toi, joueur ${S.turn+1}`;
-  $('mv').textContent=`${S.moves} coup${S.moves>1?'s':''}`;
+  $('who').textContent=S.winner>=0?wt(S.winner):isAI(S.turn)?(EN()?`${nm(S.turn)} is thinking…`:`${nm(S.turn)} réfléchit…`):aiOn()?(EN()?'Your move':'À toi de jouer'):(EN()?`Your move, player ${S.turn+1}`:`À toi, joueur ${S.turn+1}`);
+  $('mv').textContent=EN()?`${S.moves} move${S.moves>1?'s':''}`:`${S.moves} coup${S.moves>1?'s':''}`;
+  b.setAttribute('aria-label',EN()?'Board':'Plateau');
   const k=counts();
   $('sc').innerHTML=k.map((v,p)=>`<span class="${S.alive[p]?'':'out'}" style="--pc:${PC[p]}"><i></i>${nm(p)} · ${v}</span>`).join('');
   $('demo').hidden=!S.demo;
-  $('snd').textContent=cfg.snd?'Son : oui':'Son : non';$('snd').setAttribute('aria-pressed',String(!!cfg.snd));
+  $('snd').textContent=EN()?(cfg.snd?'Sound: on':'Sound: off'):(cfg.snd?'Son : oui':'Son : non');$('snd').setAttribute('aria-pressed',String(!!cfg.snd));
   $('undo').disabled=busy||!hist.some(h=>!isAI(JSON.parse(h).turn));
   $('win').hidden=S.winner<0;
-  if(S.winner>=0){$('wint').textContent=wt(S.winner);$('wins').textContent=`en ${S.moves} coups au total`}
+  if(S.winner>=0){$('wint').textContent=wt(S.winner);$('wins').textContent=EN()?`in ${S.moves} moves in total`:`en ${S.moves} coups au total`}
 }
-function wt(p){return aiOn()?(p===0?'Tu as gagné !':`${nm(p)} a gagné !`):`Joueur ${p+1} gagne !`}
+function wt(p){return EN()?(aiOn()?(p===0?'You won!':`${nm(p)} won!`):`Player ${p+1} wins!`):(aiOn()?(p===0?'Tu as gagné !':`${nm(p)} a gagné !`):`Joueur ${p+1} gagne !`)}
 function syncCfg(){document.querySelectorAll('.seg').forEach(g=>{for(const bt of g.children)bt.setAttribute('aria-pressed',String(bt.dataset.v===String(cfg[g.dataset.k])))})}
 function save(){try{localStorage.setItem('rc-cfg',JSON.stringify(cfg))}catch(e){}}
 function newGame(){if(busy)return;clearTimeout(T);S=fresh();hist=[];render();save();maybeAI()}
@@ -343,7 +351,49 @@ function start(data){
   syncCfg();render();maybeAI();
 }
 start({});
+new MutationObserver(()=>{if(!busy)render()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 }
 </script>
+<script type="application/json" id="i18n-en">
+{
+  "_title": "Chain Reaction — yechpa.com",
+  "_desc": "Chain reaction game against the computer (three levels) or for 2 to 4 players on one device: place bombs on a grid, each full cell explodes into its four neighbours and captures their bombs. Drawn as a 2000s clamshell pocket computer with a landscape LCD screen and keyboard, with beeps you can switch off. Inspired by Chain Reaction on Psion EPOC.",
+  "back": "← yechpa.com",
+  "kicker": "Game · retro EPOC",
+  "h1": "Chain Reaction",
+  "lead": "Take turns placing bombs, against the computer or with friends. A full cell explodes into its four neighbours and turns them your colour. Run out of bombs and you're out. Remade from the Chain Reaction game on my old Psion Revo.",
+  "dev": "Chain Reaction",
+  "new": "New",
+  "undo": "Undo",
+  "again": "Play again",
+  "k_shift": "Shift",
+  "k_enter": "Enter",
+  "demo": "Sample game already under way. Carry on, or press “New”.",
+  "h_set": "Settings",
+  "l_ai": "Opponents",
+  "l_np": "Players",
+  "l_size": "Board",
+  "l_rule": "Limit before it explodes",
+  "b_ai1": "Easy computer",
+  "b_ai2": "Medium computer",
+  "b_ai3": "Tough computer",
+  "b_aih": "Humans",
+  "b_s": "Small 7×5",
+  "b_m": "Medium 9×6",
+  "b_l": "Large 11×7",
+  "b_v": "By neighbours",
+  "b_4": "Always 4",
+  "hint1": "Against the computer you are player 1 and all the others are computers. Settings apply to the next game: press “New”.",
+  "h_rules": "Rules",
+  "r1": "On your turn, place a bomb in an empty cell or in one of your own.",
+  "r2": "Each cell has a limit: 2 in a corner, 3 on an edge, 4 in the middle. With “Always 4” it is 4 everywhere, and bombs that fly off the board are lost.",
+  "r3": "At the limit the cell explodes: one bomb flies to each neighbour (up, down, left, right), and that neighbour turns your colour with everything in it.",
+  "r4": "Explosions chain on. Once everyone has played at least once, a player with no bombs left is out: that is how you lose. The last one standing wins.",
+  "hint2": "A lit, shaking fuse: that cell is one bomb away from exploding. The “Sound” button turns the beeps off and on.",
+  "back2": "← Back to yechpa.com",
+  "offline": "Works offline, nothing is sent"
+}
+</script>
+<script src="../assets/lang.js"></script>
 </body>
 </html>
