@@ -56,6 +56,12 @@
     border: 1px solid rgba(182,255,59,.4); padding: 6px 12px; border-radius: 2px;
     background: rgba(182,255,59,.06);
   }
+  .hrow { display: flex; align-items: center; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap; }
+  .lang { display: inline-flex; border: 1px solid rgba(25,230,255,.45); border-radius: 2px; overflow: hidden; font-size: .78rem; }
+  .lang button { font: inherit; letter-spacing: .12em; text-transform: uppercase; cursor: pointer; background: transparent; color: var(--dim); border: 0; padding: 6px 12px; min-height: 32px; }
+  .lang button[aria-pressed="true"] { background: rgba(25,230,255,.22); color: var(--fg); }
+  .lang button:hover { color: var(--fg); }
+  .lang button:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
   .status i { width: 8px; height: 8px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 10px var(--lime); animation: pulse 1.4s ease-in-out infinite; }
   @keyframes pulse { 50% { opacity: .25; } }
 
@@ -157,9 +163,12 @@
 
 <main>
   <header>
-    <div class="status"><i></i> Système en construction</div>
+    <div class="hrow">
+      <div class="status"><i></i> <span data-i18n="status">Système en construction</span></div>
+      <div class="lang" role="group" aria-label="Langue / Language"><button type="button" data-lang="fr" aria-pressed="true">FR</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+    </div>
     <h1 data-t="yechpa.com" style="margin-top:28px"><span>yechpa</span>.com</h1>
-    <p class="sub">
+    <p class="sub" data-i18n="sub">
       Laboratoire personnel en cours d'assemblage. Trois modules en orbite&nbsp;:
       <b>deux déjà nommés</b>, un encore classifié. Et un jeu pour souffler.<span class="cursor" aria-hidden="true"></span>
     </p>
@@ -167,47 +176,47 @@
 
   <section class="tiles" aria-label="Projets">
     <a class="tile actu" href="https://actu.yechpa.com/">
-      <span class="idx live">EN DIRECT</span>
-      <h2>Actu</h2>
-      <p>Israël et Samarie en continu : infos traduites en français, anglais et hébreu, points du jour et alertes du Pikud HaOref. Sources citées.</p>
+      <span class="idx live" data-i18n="actu_idx">EN DIRECT</span>
+      <h2 data-i18n="actu_h">Actu</h2>
+      <p data-i18n="actu_p">Israël et Samarie en continu : infos traduites en français, anglais et hébreu, points du jour et alertes du Pikud HaOref. Sources citées.</p>
     </a>
 
     <a class="tile slax" href="slax/">
       <span class="idx">MODULE 01</span>
       <svg class="icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M8 12h32v20H26l-8 8v-8H8z"/><path d="M16 20h16M16 26h9"/></svg>
       <h2>Slax</h2>
-      <p>Messagerie et automatisation. Le module qui parle à ta place, et surtout qui n'oublie rien.</p>
-      <div class="meter"><span>Assemblage · 35%</span><div class="bar"><i style="--p:35%"></i></div></div>
+      <p data-i18n="slax_p">Messagerie et automatisation. Le module qui parle à ta place, et surtout qui n'oublie rien.</p>
+      <div class="meter"><span data-i18n="m35">Assemblage · 35%</span><div class="bar"><i style="--p:35%"></i></div></div>
     </a>
 
     <a class="tile lan" href="lanskaner/">
       <span class="idx">MODULE 02</span>
       <svg class="icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="24" cy="24" r="16"/><circle cx="24" cy="24" r="8"/><path d="M24 4v8M24 36v8M4 24h8M36 24h8"/><circle cx="24" cy="24" r="2" fill="currentColor"/></svg>
       <h2>Lanskaner</h2>
-      <p>Scanner de réseau local. Il écoute le réseau, repère chaque appareil et te dit qui est là.</p>
-      <div class="meter"><span>Assemblage · 55%</span><div class="bar"><i style="--p:55%"></i></div></div>
+      <p data-i18n="lan_p">Scanner de réseau local. Il écoute le réseau, repère chaque appareil et te dit qui est là.</p>
+      <div class="meter"><span data-i18n="m55">Assemblage · 55%</span><div class="bar"><i style="--p:55%"></i></div></div>
     </a>
 
     <a class="tile secret" href="secret/">
       <span class="idx">MODULE 03</span>
       <svg class="icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><rect x="10" y="21" width="28" height="19"/><path d="M16 21v-6a8 8 0 0116 0v6"/><path d="M24 29v5"/></svg>
       <h2 class="redact" id="secret-title" aria-label="Surprise">???</h2>
-      <p id="secret-text">Signal détecté. Contenu chiffré. Reviens bientôt pour le déchiffrement.</p>
-      <div class="meter"><span>Assemblage · 10%</span><div class="bar"><i style="--p:10%"></i></div></div>
+      <p id="secret-text" data-i18n="secret_p">Signal détecté. Contenu chiffré. Reviens bientôt pour le déchiffrement.</p>
+      <div class="meter"><span data-i18n="m10">Assemblage · 10%</span><div class="bar"><i style="--p:10%"></i></div></div>
     </a>
     <a class="tile jeu" href="reaction/">
       <svg class="boom" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="21" cy="29" r="14"/><rect x="28" y="13" width="7" height="6" rx="1" transform="rotate(45 31.5 16)"/><path d="M34 13q2-6 6-6"/><path d="M14 25a8 8 0 016-6"/><g class="spark"><path d="M42 1v3M42 10v3M36 7h3M45 7h3"/></g></svg>
       <div class="txt">
-        <span class="idx">JEU · RÉTRO EPOC</span>
-        <h2>Réaction en chaîne</h2>
-        <p>Le jeu de bombes de mon vieux Psion Revo, refait pour le navigateur. Chaque case pleine explose vers ses quatre voisines. Contre l'ordi ou entre amis, avec les bips.</p>
-        <span class="play">▶ Jouer</span>
+        <span class="idx" data-i18n="jeu_idx">JEU · RÉTRO EPOC</span>
+        <h2 data-i18n="jeu_h">Réaction en chaîne</h2>
+        <p data-i18n="jeu_p">Le jeu de bombes de mon vieux Psion Revo, refait pour le navigateur. Chaque case pleine explose vers ses quatre voisines. Contre l'ordi ou entre amis, avec les bips.</p>
+        <span class="play" data-i18n="jeu_play">▶ Jouer</span>
       </div>
     </a>
   </section>
 
   <footer>
-    <span><span class="ok">●</span> En ligne · yechpa.com</span>
+    <span><span class="ok">●</span> <span data-i18n="online">En ligne</span> · yechpa.com</span>
     <span id="clock">--:--:--</span>
     <span>© <span id="year"></span> yechpa</span>
   </footer>
@@ -266,8 +275,10 @@
 
   // Horloge
   const clock = document.getElementById('clock');
-  const tick = () => { clock.textContent = new Date().toLocaleTimeString('fr-FR'); };
+  const tiles = document.querySelector('.tiles');
+  const tick = () => { const en = document.documentElement.lang === 'en'; clock.textContent = new Date().toLocaleTimeString(en ? 'en-GB' : 'fr-FR'); tiles.setAttribute('aria-label', en ? 'Projects' : 'Projets'); };
   tick(); setInterval(tick, 1000);
+  new MutationObserver(tick).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   document.getElementById('year').textContent = new Date().getFullYear();
 
   // Effet de déchiffrement sur la tuile surprise
@@ -281,5 +292,28 @@
   }
 })();
 </script>
+<script type="application/json" id="i18n-en">
+{
+  "_title": "yechpa.com — under construction",
+  "_desc": "yechpa.com: a lab under construction. Slax, Lanskaner, a surprise project and Chain Reaction, a retro game you can play online.",
+  "status": "System under construction",
+  "sub": "Personal lab being assembled. Three modules in orbit: <b>two already named</b>, one still classified. And a game to unwind.<span class=\"cursor\" aria-hidden=\"true\"></span>",
+  "actu_idx": "LIVE",
+  "actu_h": "News",
+  "actu_p": "Israel and Samaria around the clock: news translated into French, English and Hebrew, daily briefings and Pikud HaOref alerts. Sources cited.",
+  "slax_p": "Messaging and automation. The module that talks for you and, above all, never forgets.",
+  "m35": "Assembly · 35%",
+  "lan_p": "Local network scanner. It listens to the network, spots every device and tells you who's there.",
+  "m55": "Assembly · 55%",
+  "secret_p": "Signal detected. Content encrypted. Come back soon for the decryption.",
+  "m10": "Assembly · 10%",
+  "jeu_idx": "GAME · RETRO EPOC",
+  "jeu_h": "Chain Reaction",
+  "jeu_p": "The bomb game from my old Psion Revo, remade for the browser. Every full cell explodes into its four neighbours. Against the computer or with friends, beeps included.",
+  "jeu_play": "▶ Play",
+  "online": "Online"
+}
+</script>
+<script src="assets/lang.js"></script>
 </body>
 </html>
